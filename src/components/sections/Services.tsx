@@ -33,8 +33,7 @@ export function Services(): React.ReactElement {
                   </div>
                   <h3 className="text-[14px] font-semibold text-white mb-1.5">{service.title}</h3>
                   <p className="text-[13px] text-muted leading-relaxed mb-2">{service.description}</p>
-                  <p className="text-[12px] text-gray leading-relaxed mb-3">{service.details}</p>
-                  <p className="text-[14px] font-semibold text-primary mt-auto pt-2 border-t border-border">{service.price}</p>
+                  <p className="text-[12px] text-gray leading-relaxed">{service.details}</p>
                 </Card>
               </motion.div>
             );

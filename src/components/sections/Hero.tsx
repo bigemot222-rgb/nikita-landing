@@ -65,14 +65,14 @@ export function Hero(): React.ReactElement {
             </motion.div>
 
             <motion.div
-              className="mt-10 inline-flex items-center gap-2.5"
+              className="mt-10 flex flex-wrap items-center gap-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.8 }}
             >
-              <span className="text-[11px] text-gray uppercase tracking-wider shrink-0">Работаю с:</span>
+              <span className="text-[11px] text-gray uppercase tracking-wider mr-1">Работаю с:</span>
               {CLIENTS.map((c) => (
-                <span key={c} className="px-3 py-1 text-[11px] text-muted border border-border rounded-full whitespace-nowrap">
+                <span key={c} className="px-3 py-1 text-[11px] text-muted border border-border rounded-full">
                   {c}
                 </span>
               ))}
