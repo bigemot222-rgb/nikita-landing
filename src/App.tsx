@@ -7,6 +7,7 @@ import { Projects } from './components/sections/Projects';
 import { Services } from './components/sections/Services';
 import { WhyMe } from './components/sections/WhyMe';
 import { Contact } from './components/sections/Contact';
+import { ScrollToTop } from './components/ui/ScrollToTop';
 
 function App(): React.ReactElement {
   return (
@@ -22,6 +23,7 @@ function App(): React.ReactElement {
         <Contact />
       </main>
       <Footer />
+      <ScrollToTop />
     </>
   );
 }

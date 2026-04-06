@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 
-const PARTICLE_COUNT = 160;
-const CONNECTION_DISTANCE = 180;
+const IS_MOBILE = typeof window !== 'undefined' && window.innerWidth < 768;
+const PARTICLE_COUNT = IS_MOBILE ? 60 : 160;
+const CONNECTION_DISTANCE = IS_MOBILE ? 120 : 180;
 const MOUSE_RADIUS = 250;
 
 interface Particle {
@@ -44,16 +45,20 @@ export function HeroBackground(): React.ReactElement {
       opacity: Math.random() * 0.6 + 0.3,
     }));
 
-    const handleMouseMove = (e: MouseEvent): void => {
+    const updatePointer = (x: number, y: number): void => {
       const rect = canvas.getBoundingClientRect();
-      mouseX = e.clientX - rect.left;
-      mouseY = e.clientY - rect.top;
+      mouseX = x - rect.left;
+      mouseY = y - rect.top;
     };
 
-    const handleMouseLeave = (): void => {
-      mouseX = -1000;
-      mouseY = -1000;
+    const handleMouseMove = (e: MouseEvent): void => updatePointer(e.clientX, e.clientY);
+    const handleMouseLeave = (): void => { mouseX = -1000; mouseY = -1000; };
+
+    const handleTouchMove = (e: TouchEvent): void => {
+      const touch = e.touches[0];
+      updatePointer(touch.clientX, touch.clientY);
     };
+    const handleTouchEnd = (): void => { mouseX = -1000; mouseY = -1000; };
 
     const draw = (): void => {
       const w = canvas.offsetWidth;
@@ -124,6 +129,8 @@ export function HeroBackground(): React.ReactElement {
     window.addEventListener('resize', resize);
     canvas.addEventListener('mousemove', handleMouseMove);
     canvas.addEventListener('mouseleave', handleMouseLeave);
+    canvas.addEventListener('touchmove', handleTouchMove, { passive: true });
+    canvas.addEventListener('touchend', handleTouchEnd);
     draw();
 
     return () => {
@@ -131,6 +138,8 @@ export function HeroBackground(): React.ReactElement {
       window.removeEventListener('resize', resize);
       canvas.removeEventListener('mousemove', handleMouseMove);
       canvas.removeEventListener('mouseleave', handleMouseLeave);
+      canvas.removeEventListener('touchmove', handleTouchMove);
+      canvas.removeEventListener('touchend', handleTouchEnd);
     };
   }, []);
 

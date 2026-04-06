@@ -13,8 +13,6 @@ interface FormData {
   message: string;
 }
 
-const FORMSPREE_URL = import.meta.env.VITE_FORMSPREE_URL as string | undefined;
-
 export function Contact(): React.ReactElement {
   const { ref, isInView } = useScrollAnimation();
   const [sent, setSent] = useState(false);
@@ -27,12 +25,8 @@ export function Contact(): React.ReactElement {
   } = useForm<FormData>();
 
   const onSubmit: SubmitHandler<FormData> = async (data) => {
-    if (!FORMSPREE_URL) {
-      setError(true);
-      return;
-    }
     try {
-      const res = await fetch(FORMSPREE_URL, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
